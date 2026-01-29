@@ -1,0 +1,17 @@
+########## Column configuration ##########
+case_id_col: "CaseID"
+axis_col: "subtype"
+value_col: "N"
+
+axis_mapping:
+  Aldh1a1Only: TH+/ALDH+
+  DoubleNeg: TH+
+  DoublePos: TH+/ALDH+/Anxa+
+
+key_column:
+  - "CaseID"
+
+compare_columns:
+  - TH+/ALDH+
+  - TH+
+  - TH+/ALDH+/Anxa+

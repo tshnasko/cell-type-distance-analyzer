@@ -1,0 +1,23 @@
+########## Column configuration ##########
+case_id_col: "key_id"
+axis_col: "subtype"
+value_col: "N"
+
+axis_mapping:
+  Calb1_N: TH+/Calb1-
+  Calb1_P: TH+/Calb1+
+  Aldh1a1_N: TH+/Aldha1a1-
+  Aldh1a1_P: TH+/Aldha1a1+
+  Anxa1_N: TH+/Anxa1-
+  Anxa1_P: TH+/Anxa1+
+
+key_column:
+  - "key_id"
+
+compare_columns:
+  - TH+/Aldha1a1-
+  - TH+/Aldha1a1+
+  - TH+/Anxa1-
+  - TH+/Anxa1+
+  - TH+/Calb1-
+  - TH+/Calb1+
