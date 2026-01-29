@@ -1,0 +1,13 @@
+group,subtype,distance_type,count,fraction_in_snc,mean,std
+nonPD,Aldh1a1Only,vSNc,4524,0.9,979,796
+nonPD,Aldh1a1Only,Loess,4524,0.9,-161,697
+nonPD,Aldh1a1Only,PCA,4524,0.9,-158,961
+nonPD,Anxa1Only,vSNc,3,0.67,1396,1068
+nonPD,Anxa1Only,Loess,3,0.67,556,1041
+nonPD,Anxa1Only,PCA,3,0.67,975,1320
+nonPD,DoubleNeg,vSNc,995,0.7,1746,1190
+nonPD,DoubleNeg,Loess,995,0.7,554,935
+nonPD,DoubleNeg,PCA,995,0.7,724,1329
+nonPD,DoublePos,vSNc,266,0.9,966,809
+nonPD,DoublePos,Loess,266,0.9,-212,465
+nonPD,DoublePos,PCA,266,0.9,-23,862

@@ -1,0 +1,4 @@
+CaseID,group,subtype,N,frac_in_snc,PCA_mean_um,PCA_sd_um,PCA_median_um,PCA_sem_um,Loess_mean_um,Loess_sd_um,Loess_median_um,Loess_sem_um,vSNc_mean_um,vSNc_sd_um,vSNc_median_um,vSNc_sem_um
+120927_CALB1,nonPD,Calb1_N,152,0.75,-214,515,-310,42,-181,485,-246,39,850,586,704,48
+120927_CALB1,nonPD,Calb1_P,107,0.402,304,585,231,57,258,516,193,50,1357,681,1167,66
+120927_CALB1,nonPD,all,259,0.606,0,601,-194,37,1,542,-119,34,1059,674,892,42

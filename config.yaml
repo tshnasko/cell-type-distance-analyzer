@@ -1,0 +1,37 @@
+# v3.1 configuration
+loess_span: 0.3
+canvas_mm: 16            # base grid size (mm)
+canvas_mm_expanded: 20   # auto-expanded grid if elements would spill
+buffer_mm: 2             # frame buffer around grid
+dot_radius_px: 3
+snc_width_px: 3
+fit_width_px: 3
+vec_width_px: 2
+font_family: DejaVuSans
+title_font_size: 20
+axis_font_size: 16
+tick_font_size: 14
+legend_font_size: 14
+legend_box_pad_px: 8
+legend_line_gap_px: 6
+legend_ul_margin_px: 16
+x_title_gap_px: 4   # distance from units to x-axis title
+y_title_gap_px: 4   # distance from units to y-axis title
+# Colors
+snc_color: "#000000"
+fit_color: "#ff8c00"    # orange
+grid_color: "#DDDDDD"
+axis_color: "#000000"
+unit_color: "#000000"
+text_color: "#000000"
+
+# Cell Colors
+Aldh1a1Only_color: "#92278F"  # purple
+DoublePos_color: "#00AEEF" # blue
+DoubleNeg_color: "#F15A29"  # orange
+Aldh1a1_N_color: "#CDA4DE"  # light purple
+Aldh1a1_P_color: "#92278F"  # purple
+Anxa1_N_color: "#80DFF7"    # Light blue
+Anxa1_P_color: "#00AEEF"    # Blue
+Calb1_N_color: "#FFD580"    # Light orange
+Calb1_P_color: "#F15A29"    # Dark orange

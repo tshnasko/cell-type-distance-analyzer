@@ -1,0 +1,4 @@
+CaseID,group,subtype,N,frac_in_snc,PCA_mean_um,PCA_sd_um,PCA_median_um,PCA_sem_um,Loess_mean_um,Loess_sd_um,Loess_median_um,Loess_sem_um,vSNc_mean_um,vSNc_sd_um,vSNc_median_um,vSNc_sem_um
+106669_ALDH1A1,PD,Aldh1a1_N,30,1.0,-44,232,-25,42,158,260,233,48,1137,244,1174,45
+106669_ALDH1A1,PD,Aldh1a1_P,325,1.0,-426,357,-461,20,-206,308,-172,17,688,287,720,16
+106669_ALDH1A1,PD,all,355,1.0,-394,364,-430,19,-175,320,-149,17,726,310,741,16
