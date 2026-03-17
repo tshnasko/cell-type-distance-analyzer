@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from mpl_toolkits.axes_grid1.anchored_artists import AnchoredSizeBar
 import matplotlib.font_manager as fm
-from export_svg import save_vsnc_svg
+from export_svg import save_vsnc_svg, save_pca_svg, save_loess_svg
 
 def init_qc():
     return {
@@ -41,14 +41,6 @@ def _assert_has_required_layers(subtypes, snc_du, vsnc_full):
 
     if vsnc_full is None or len(vsnc_full) < 2:
         qc["qc_vsnc_exists"] = False
-
-    # assert len(subtypes) >= 2, f"QC FAIL: expected >=2 subtypes, got {subtypes}"
-    # assert any("P" in s or "+" in s for s in subtypes), f"QC FAIL: missing positive subtype in {subtypes}"
-    # assert any("N" in s or "-" in s for s in subtypes), f"QC FAIL: missing negative subtype in {subtypes}"
-
-    # QC-2: SNc and vSNc exist (enough points)
-    # assert snc_du is not None and len(snc_du) >= 2, "QC FAIL: SNc missing/too short"
-    # assert vsnc_full is not None and len(vsnc_full) >= 2, "QC FAIL: vSNc missing/too short"
 
 
 """
@@ -178,8 +170,15 @@ def nearest_point_on_poly(p, poly):
             t = np.clip(float((p-a).dot(ab)/ab2), 0.0, 1.0)
             qq = a + t*ab
         d2 = float(((p-qq)**2).sum())
-        if d2 < best: best = d2; q_best = qq
-    return q_best, np.sqrt(best)
+        if d2 < best: 
+            best = d2; 
+            q_best = qq
+    
+    dist = float(np.sqrt(best))
+    if q_best is None:
+        return None, dist  
+    sign = float(np.sign(p[1] - q_best[1]))
+    return q_best, sign * dist
 
 def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathlib.Path):
     """
@@ -214,6 +213,43 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
     outdir = out_root/case_id
     outdir.mkdir(parents=True, exist_ok=True)
 
+    q_list = []
+    for i,n in enumerate(data["neurons_px"]):
+        p = pts_du[i]       
+        q, dist = nearest_point_on_poly(p, vsnc_full)
+        q_list.append(q)
+        subtypes.append(n["Subtype"]) 
+    q_du = np.asarray(q_list)
+
+    save_vsnc_svg(
+            out_path=outdir/"QC_vSNc.svg",
+            snc_du=snc_du,
+            vsnc_full=vsnc_full,
+            pts_du=pts_du,
+            q_du=q_du,
+            subtypes=subtypes,
+            subtype_colors=subtype_colors,
+            title=f"{case_id}_{data['group']}"
+    )   
+
+    save_pca_svg(
+            out_path=outdir / "QC_vSNc_pca.svg",
+            snc_du=snc_du,
+            pts_du=pts_du,
+            subtypes=subtypes,
+            subtype_colors=subtype_colors,
+            title=f"{case_id}_{data['group']}"
+        )       
+
+    save_loess_svg(
+        out_path=outdir / "QC_vSNC_LOESS.svg",
+        snc_du=snc_du,
+        pts_du=pts_du,
+        neurons_px=data["neurons_px"],
+        subtype_colors=subtype_colors,
+        title=f"{case_id}_{data['group']}_LOESS",
+        loess_span=cfg.get("loess_span", 0.3)
+    )           
 
     """
         Plotting vSNc
@@ -234,23 +270,12 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
             q, dist = nearest_point_on_poly(p, vsnc_full)
             q_list.append(q)
             subtypes.append(n["Subtype"])
-            # dists_mm.append(dist)
-            # col = subtype_colors[n["Subtype"]]       
-            # ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=0.8, alpha=0.6)
-            # ax.scatter(p[0], p[1], color=col, s=12, edgecolors="none")          
+            dists_mm.append(dist)
+            col = subtype_colors[n["Subtype"]]       
+            ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=0.8, alpha=0.6)
+            ax.scatter(p[0], p[1], color=col, s=12, edgecolors="none")          
 
-        q_du = np.asarray(q_list)
-        save_vsnc_svg(
-            out_path=outdir/"QC_vSNc_clean.svg",
-            snc_du=snc_du,
-            vsnc_full=vsnc_full,
-            pts_du=pts_du,
-            q_du=q_du,
-            subtypes=subtypes,
-            subtype_colors=subtype_colors,
-            title=f"{case_id}_{data['group']}"
-        )                               
-
+                
         handles = [
                 plt.Line2D([], [], color="lightgreen", lw=2, label="vSNc"),
                 plt.Line2D([], [], color="black", lw=2, label="SNc")]
@@ -261,7 +286,6 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
         # ---- QC while plotting ----
         all_geom = np.vstack([snc_du, vsnc_full, pts_du])
 
-        # Tighten limits to geometry bbox (prevents tiny-plot issue)
         _tighten_limits_to_bbox(ax, all_geom, margin_frac=0.08)
 
         # QC-3: fill ratio after tightening (should pass unless geometry itself is broken)
@@ -303,7 +327,7 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
                 ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=0.8, alpha=0.6)
                 ax.scatter(p[0], p[1], color=col, s=12, edgecolors="none")
 
-        # legend
+        ##### legend
         handles = [plt.Line2D([], [], color="black", lw=2, label="SNc")]
         for st, col in subtype_colors.items():
             handles.append(plt.Line2D([], [], marker="o", color="w", markerfacecolor=col, markersize=6, label=st))
@@ -315,6 +339,8 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
         
    
     plot_pca(case_id, data, pts_du, snc_du, subtype_colors, outdir)
+ 
+
 
     """ Plotting Loess
         LOESS stands for Locally Estimated Scatterplot Smoothing
@@ -337,7 +363,7 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
                 ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=0.8, alpha=0.6)
                 ax.scatter(p[0], p[1], color=col, s=12, edgecolors="none")
 
-        # legend
+        ##### legend
         handles = [plt.Line2D([], [], color="black", lw=2, label="SNc")]
         for st, col in subtype_colors.items():
             handles.append(plt.Line2D([], [], marker="o", color="w", markerfacecolor=col, markersize=6, label=st))
@@ -420,7 +446,7 @@ def main():
     else:
         raise SystemExit("Provide --svg or --svg-zip")
 
-    out_root = pathlib.Path("./outputs/data/processed_v3_1/rna_scope")
+    out_root = pathlib.Path("./outputs/data/processed_v3_1/immuno_analysis")
     
     process_one(svg_path, args.case_id, cfg, out_root)
 

@@ -1,4 +1,9 @@
 numpy
 pandas
 Pillow
+PyYAML
+matplotlib
+svgpathtools
+svgwrite
 statsmodels
+scipy

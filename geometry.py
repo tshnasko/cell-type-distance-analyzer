@@ -86,6 +86,30 @@ def compute_loess_polyline(pts: np.ndarray, frac=0.3):
     xs, ys = apply_lowess(x,y, frac=frac, it=0)
     return np.stack([xs, ys], axis=1)
 
+def nearest_point_on_poly(p: np.ndarray, poly: np.ndarray):
+    best = 1e18
+    q_best = None
+    for j in range(len(poly)-1):
+        a = poly[j]
+        b = poly[j+1]
+        ab = b - a
+        ab2 = float(ab.dot(ab))
+        if ab2 <= 0:
+            qq = a
+        else:
+            t = np.clip(float((p-a).dot(ab)/ab2), 0.0, 1.0)
+            qq = a + t*ab
+        d2 = float(((p-qq)**2).sum())
+        if d2 < best:
+            best = d2
+            q_best = qq
+
+    dist = float(np.sqrt(best))
+    if q_best is None:
+        return None, dist
+    sign = float(np.sign(p[1] - q_best[1]))
+    return q_best, sign * dist
+
 def signed_distance_to_polyline(pts: np.ndarray, poly: np.ndarray):
     out = np.zeros((pts.shape[0],), float)
     for i,p in enumerate(pts):

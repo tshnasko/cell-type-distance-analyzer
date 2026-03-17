@@ -1,4 +1,4 @@
 CaseID,group,subtype,N,frac_in_snc,PCA_mean_um,PCA_sd_um,PCA_median_um,PCA_sem_um,Loess_mean_um,Loess_sd_um,Loess_median_um,Loess_sem_um,vSNc_mean_um,vSNc_sd_um,vSNc_median_um,vSNc_sem_um
-120806_ANXA1,nonPD,Anxa1_N,862,0.834,-17,1041,-200,35,-57,867,-214,30,1174,850,847,29
+120806_ANXA1,nonPD,Anxa1_N,862,0.834,-17,1041,-200,35,-57,867,-214,30,1170,856,847,29
 120806_ANXA1,nonPD,Anxa1_P,53,0.981,270,997,548,137,-308,347,-274,48,1685,1037,1795,142
-120806_ANXA1,nonPD,all,915,0.843,0,1040,-165,34,-71,847,-220,28,1204,869,860,29
+120806_ANXA1,nonPD,all,915,0.843,0,1040,-165,34,-71,847,-220,28,1199,875,859,29

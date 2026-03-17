@@ -1,0 +1,2 @@
+case_id,qc_subtypes,qc_snc_exists,qc_vsnc_exists,qc_scale_fill,qc_aspect,qc_distance,qc_nonwhite,qc_all_pass
+C066,True,True,True,True,True,True,True,True
