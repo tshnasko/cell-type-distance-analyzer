@@ -93,7 +93,7 @@ Example:
 docker run --rm \
   -v "$PWD:/app" \
   snc-svg-analysis \
-  python main.py --svg inputs/sample.svg --case-id SAMPLE_001 --config config.yaml
+  python src/snc_analysis/main.py --svg inputs/immuno_analysis/sample.svg --case-id SAMPLE_001 --config config/config.yaml
 ```
 
 If your input is a zip file instead of an SVG:
@@ -102,7 +102,7 @@ If your input is a zip file instead of an SVG:
 docker run --rm \
   -v "$PWD:/app" \
   snc-svg-analysis \
-  python main.py --svg-zip inputs/sample.zip --case-id SAMPLE_001 --config config.yaml
+  python src/snc_analysis/main.py --svg-zip inputs/immuno_analysis/sample.zip --case-id SAMPLE_001 --config config.yaml
 ```
 
 Outputs will be written under:
@@ -123,7 +123,7 @@ Example for IMMUNO SVG files in `inputs/`:
 docker run --rm \
   -v "$PWD:/app" \
   snc-svg-analysis \
-  bash run_all.sh inputs config.yaml IMMUNO
+  bash scripts/run_all.sh inputs/immuno_analysis config/config.yaml IMMUNO
 ```
 
 Example for RNA mode:
@@ -132,7 +132,7 @@ Example for RNA mode:
 docker run --rm \
   -v "$PWD:/app" \
   snc-svg-analysis \
-  bash run_all.sh inputs config.yaml RNA
+  bash scripts/run_all.sh inputs/rna_scope config.yaml RNA
 ```
 
 This will:
