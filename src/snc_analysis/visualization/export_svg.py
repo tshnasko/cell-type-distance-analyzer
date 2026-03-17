@@ -1,8 +1,8 @@
 import svgwrite
 import numpy as np
 import math
-from legend_box import add_legend_box
-from geometry import mm_from_px, center_on_snc, compute_pca_best_fit, compute_pca_line_endpoints, \
+from .legend_box import add_legend_box
+from geometry.geometry import mm_from_px, center_on_snc, compute_pca_best_fit, compute_pca_line_endpoints, \
                      signed_distance_to_pca, compute_loess_polyline, signed_distance_to_polyline, \
                      point_in_polygon, vsnc_from_snc
 

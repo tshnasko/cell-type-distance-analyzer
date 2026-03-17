@@ -1,11 +1,11 @@
 import argparse, zipfile, pathlib, os
 import numpy as np
-from svg_io import load_svg
-from geometry import mm_from_px, center_on_snc, compute_pca_best_fit, compute_pca_line_endpoints, \
+from io_module.svg_io import load_svg
+from geometry.geometry import mm_from_px, center_on_snc, compute_pca_best_fit, compute_pca_line_endpoints, \
                      signed_distance_to_pca, compute_loess_polyline, signed_distance_to_polyline, \
                      point_in_polygon, vsnc_from_snc
-from plotting import Plotter, to_rgb
-from tables import build_table_1, build_table_2
+from visualization.plotting import Plotter, to_rgb
+from visualization.tables import build_table_1, build_table_2
 from PIL import Image, ImageDraw
 import yaml
 import csv
@@ -13,7 +13,8 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from mpl_toolkits.axes_grid1.anchored_artists import AnchoredSizeBar
 import matplotlib.font_manager as fm
-from export_svg import save_vsnc_svg, save_pca_svg, save_loess_svg
+from visualization.export_svg import save_vsnc_svg, save_pca_svg, save_loess_svg
+from visualization.tables import build_table_2
 
 def init_qc():
     return {
@@ -401,7 +402,7 @@ def process_one(svg_path: pathlib.Path, case_id: str, cfg: dict, out_root: pathl
         t1 = pd.DataFrame(columns=["CaseID","group", "idx","subtype","x_um","y_um","PCA_um","Loess_um","vSNc_um","in_snc"])
     (outdir/f"Table_1_{case_id}.csv").write_text(t1.to_csv(index=False))
 
-    from tables import build_table_2
+
     
     t2_all = build_table_2(case_id, data['group'], t1, in_only=False)
     t2_in  = build_table_2(case_id, data['group'], t1, in_only=True)

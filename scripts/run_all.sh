@@ -33,7 +33,7 @@ for f in "$INPUT_DIR"/*.svg; do
 
     echo "Processing $case_id..."
 
-    python main.py --svg "$f" --case-id "$case_id" --config "$CONFIG"
+    python src/snc_analysis/main.py --svg "$f" --case-id "$case_id" --config "$CONFIG"
 
     QC_FILE="outputs/data/processed_v3_1/immuno_analysis/${case_id}/qc_flags.csv"
 
